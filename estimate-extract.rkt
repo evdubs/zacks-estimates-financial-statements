@@ -18,10 +18,18 @@
                                 (displayln (string-append "Encountered error for " symbol))
                                 (displayln error))])
                (~> (string-append "https://www.zacks.com/stock/quote/" symbol "/detailed-earning-estimates")
-                   (get _)
+                   (get _
+                        #:headers (hash 'Cookie
+                                        (cookie)
+                                        'Referer
+                                        (referer)
+                                        'User-Agent
+                                        (user-agent)))
                    (response-body _)
                    (write-bytes _ out))))
     #:exists 'replace))
+
+(define cookie (make-parameter ""))
 
 (define db-user (make-parameter "user"))
 
@@ -33,9 +41,19 @@
 
 (define last-symbol (make-parameter ""))
 
+(define referer (make-parameter ""))
+
+(define user-agent (make-parameter ""))
+
 (command-line
- #:program "racket estimate-extract.2023-02-27.rkt"
+ #:program "racket estimate-extract.rkt"
  #:once-each
+ [("-a" "--user-agent") u
+                        "User agent"
+                        (user-agent u)]
+ [("-c" "--cookie") c
+                    "Cookie"
+                    (cookie c)]
  [("-f" "--first-symbol") first
                           "First symbol to query. Defaults to nothing"
                           (first-symbol first)]
@@ -48,6 +66,9 @@
  [("-p" "--db-pass") password
                      "Database password"
                      (db-pass password)]
+ [("-r" "--referer") r
+                     "Referer"
+                     (referer r)]
  [("-u" "--db-user") user
                      "Database user name. Defaults to 'user'"
                      (db-user user)])
