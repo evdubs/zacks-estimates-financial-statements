@@ -4,8 +4,8 @@ today=$(date "+%F")
 dir=$(dirname "$0")
 current_year=$(date "+%Y")
 
-racket -y ${dir}/earnings-calendar-extract.rkt
-racket -y ${dir}/earnings-calendar-transform-load.rkt -p "$1"
+racket -y ${dir}/earnings-calendar-extract.rkt -a "$2" -c "$3" -r "$4"
+racket -y ${dir}/earnings-calendar-transform-load.2026-12-06.rkt -p "$1"
 
 7zr a /var/local/zacks/earnings-calendar/${current_year}.7z /var/local/zacks/earnings-calendar/${today}
 
